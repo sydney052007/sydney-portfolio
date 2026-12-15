@@ -128,7 +128,7 @@ public/images/interests/painting/
 
 - p5.js「手機殼設計課程（修改後）」的 sketch 本身有 bug（見上表），畫布目前空白。之後如果 Sydney 想把它也嵌入網站，要先去 p5.js 編輯器把 `COLOR` 那幾行改好。
 - Attendance System 的 live 預覽不穩定（見上表），目前用純文字卡片 + 正常可用的 demo 連結。如果之後 Sydney 修好那個站台自己的第三方 iframe 相容性問題，可以把 `src/data/projects.ts` 裡 Attendance System 那筆加上 `livePreview: true` 改回大圖即時預覽卡片。
-- 自我介紹（`profile.bio`）已在 2026-08-22 更新為新版本（藝術背景 + 走向程式的心路歷程，共 7 段），標點符號統一為全形。之後如果還要再改，直接改 `src/data/profile.ts` 的 `bio` 陣列即可。
+- 自我介紹（`profile.bio`）在 2026-12-15 重寫為 5 段（藝術 → 高一資訊課與自學 → 大學專題 → AI → 興趣），刻意保留故事性，不套用專案頁的報告體。之後有新專題，更新第三段即可；不要寫主修領域（Sydney 沒有主修特定領域）。
 - 目前沒有放 LinkedIn 或其他社群連結（尚未提供），之後有的話可以加進 `src/data/profile.ts` 的 `contact` 物件，並在 `About.tsx` / `Footer.tsx` 加上對應連結。
 - 繪畫的「其他」媒材分頁目前有 6 件作品；如果之後想幫「素描」補上作品，要在 `src/data/paintings.ts` 的 `paintingMediums` 陣列新增一個 `{ id: "sketch", labelZh: "素描", labelEn: "Sketch", folder: "sketch", works: [...] }` 物件，並把照片放進 `public/images/interests/painting/sketch/`，元件會自動抓到新分頁，不用改 `PaintingMediums.tsx`。
 - 色鉛筆練習（水果/蔬菜/其他三分類、21 個品項）目前是固定清單；之後要新增/移除品項或分類，改 `src/data/paintingPractice.ts` 對應項目，`files` 陣列要填實際存在於 `public/images/interests/painting/practice/<category-id>/<item-id>/` 的檔名，不要憑空編。**這批照片色調是 Sydney 明確決定不調整、直接用原圖的，之後除非 Sydney 再次要求，不要主動幫這批照片做白平衡/亮度校正**（見上方第七輪的說明）。
