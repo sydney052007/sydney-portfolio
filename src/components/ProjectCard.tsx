@@ -70,7 +70,7 @@ export default function ProjectCard({
             <span className="font-serif text-xs text-accent">{number}</span>
             {project.statusLabel && (
               <span className="shrink-0 rounded-full bg-foreground/5 px-2.5 py-1 text-xs text-muted">
-                {project.statusLabel}
+                {t(project.statusLabel)}
               </span>
             )}
           </div>
@@ -148,7 +148,7 @@ export default function ProjectCard({
         <span className="font-serif text-xs text-muted">{number}</span>
         {project.statusLabel && (
           <span className="shrink-0 rounded-full bg-foreground/5 px-2.5 py-1 text-xs text-muted">
-            {project.statusLabel}
+            {t(project.statusLabel)}
           </span>
         )}
       </div>

@@ -205,6 +205,7 @@ src/
 2. 頁面放 `src/app/projects/<id>/page.tsx`，用 `src/components/CaseParts.tsx` 的 `Block`、`Points`、`Roles` 和 `CaseImage.tsx`，開頭放返回 `/projects` 的連結。
 3. `src/data/projects.ts` 加一筆：`image`（封面圖）＋`detail`（詳細頁路徑）會顯示成大圖卡片。`github` 可省略，private repo 不放連結。圖片放 `public/images/projects/<id>/`。
 4. `/projects` 與首頁預告的副標題寫了專案數量，要一起更新。
+5. 作品集一律由新到舊排序（照 `projects.ts` 陣列順序），每筆都要填 `statusLabel` 時間，新專案插在對應位置。
 
 - `/projects/pcb-ai`：KiCad × AI，內容在 `src/data/pcbCase.ts`，數字都來自各 Trial 報告，不要自行增加；`route.py` 與檢查腳本是 AI 寫的，分工要如實寫。只用公開資料。
 

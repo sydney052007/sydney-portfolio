@@ -12,26 +12,14 @@ export type Project = {
   download?: string;
   // whether `demo` has been tested to render reliably inside an iframe
   livePreview?: boolean;
-  statusLabel?: string;
+  statusLabel?: Text;
   // still image + internal case-study page, instead of a live iframe
   image?: { src: string; alt: Text };
   detail?: string;
 };
 
+// Newest first. Give every project a statusLabel.
 export const projects: Project[] = [
-  {
-    id: "knowledge-tracing",
-    name: { zh: "以作答行為特徵預測學生表現：知識追蹤", en: "Knowledge Tracing with Behavioral Features" },
-    description:
-      { zh: "以學生過去的作答紀錄預測下一題是否答對，比較三層特徵在兩種模型上的表現。主要增益來自題目難度等非行為特徵；作答時間、提示等行為特徵在交叉驗證中有小幅增益，在測試集上無法確認。（機器學習概論課程期末專題）", en: "Predicts whether a student answers the next problem correctly from past responses, comparing three feature levels across two models. Most of the gain comes from non-behavioral features such as problem difficulty. Behavioral features such as response time and hints add a small gain in cross-validation that the test set cannot confirm. (Final project, Introduction to Machine Learning.)" },
-    tech: ["Python", "scikit-learn", "pandas", "Logistic Regression", "Random Forest"],
-    github: "https://github.com/sydney052007/kt-behavior-features",
-    image: {
-      src: "/images/projects/knowledge-tracing/cover.png",
-      alt: { zh: "交叉驗證的 ROC-AUC 增益：R0d 比 R0 約高 0.078，R1 比 R0d 高 0.005 至 0.010", en: "ROC-AUC gain in cross-validation: R0d over R0 is about 0.078, R1 over R0d is 0.005 to 0.010" },
-    },
-    detail: "/projects/knowledge-tracing",
-  },
   {
     id: "random-match-chat",
     name: { zh: "隨機配對聊天器", en: "Random Match Chat" },
@@ -44,44 +32,36 @@ export const projects: Project[] = [
     },
     detail: "/projects/random-match-chat",
     download: "/downloads/random-match-chat.zip",
+    statusLabel: "2026/12",
   },
   {
-    id: "artstore",
-    name: { zh: "P2P 藝術品租賣平台（Artstore）", en: "Artstore: P2P Art Rental and Sales Platform" },
+    id: "knowledge-tracing",
+    name: { zh: "以作答行為特徵預測學生表現：知識追蹤", en: "Knowledge Tracing with Behavioral Features" },
     description:
-      { zh: "全端 P2P 交易平台，供藝術品供應商上架畫作供用戶租借或購買。實作 Google OAuth 與本地帳號雙重認證、角色權限管理（用戶／供應商／管理員）、圖片上架與處理功能，以 HAProxy 做負載均衡並部署至雲端。", en: "A full-stack P2P marketplace where art suppliers list works for users to rent or buy. It has both Google OAuth and local sign-in, role-based access (user, supplier, admin), image upload and processing, and HAProxy load balancing, and is deployed to the cloud." },
-    tech: [
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "Sequelize",
-      "PostgreSQL",
-      "Google OAuth",
-      "HAProxy",
-    ],
-    github: "https://github.com/sydney052007/artstore",
-    demo: "https://artstore-iyld.vercel.app/home",
-    livePreview: true,
+      { zh: "以學生過去的作答紀錄預測下一題是否答對，比較三層特徵在兩種模型上的表現。主要增益來自題目難度等非行為特徵；作答時間、提示等行為特徵在交叉驗證中有小幅增益，在測試集上無法確認。（機器學習概論課程期末專題）", en: "Predicts whether a student answers the next problem correctly from past responses, comparing three feature levels across two models. Most of the gain comes from non-behavioral features such as problem difficulty. Behavioral features such as response time and hints add a small gain in cross-validation that the test set cannot confirm. (Final project, Introduction to Machine Learning.)" },
+    tech: ["Python", "scikit-learn", "pandas", "Logistic Regression", "Random Forest"],
+    github: "https://github.com/sydney052007/kt-behavior-features",
+    image: {
+      src: "/images/projects/knowledge-tracing/cover.png",
+      alt: { zh: "交叉驗證的 ROC-AUC 增益：R0d 比 R0 約高 0.078，R1 比 R0d 高 0.005 至 0.010", en: "ROC-AUC gain in cross-validation: R0d over R0 is about 0.078, R1 over R0d is 0.005 to 0.010" },
+    },
+    detail: "/projects/knowledge-tracing",
+    statusLabel: "2026/11 ~ 2026/12",
   },
   {
-    id: "agri-price",
-    name: { zh: "農業行情比較網站", en: "Agricultural Price Comparison" },
-    description:
-      { zh: "串接農委會開放資料並以爬蟲補充即時資訊，呼叫 Gemini AI 分析當季蔬果價格與供需，產出選購建議。（大一計算機概論課程專題）", en: "Combines open data from Taiwan's agriculture authority with scraped live prices, then uses Gemini to analyze prices and supply of seasonal produce and suggest what to buy. (Course project, Introduction to Computer Science, first year.)" },
-    tech: ["Python", { zh: "政府開放資料 API", en: "Government open data API" }, { zh: "網頁爬蟲", en: "Web scraping" }, "Gemini API"],
-    github: "https://github.com/sydney052007/agri-price-compare",
-    demo: "https://agri-price-compare.vercel.app/",
-    livePreview: true,
-  },
-  {
-    id: "audio-guide",
-    name: { zh: "展覽語音導覽系統", en: "Exhibition Audio Guide" },
-    description:
-      { zh: "為實際藝術展覽獨立開發的全端語音導覽平台。訪客輸入展品代碼即可查詢說明並自動播放語音；管理員端具備完整 CRUD 功能與雲端音訊管理，部署至 Vercel。", en: "A full-stack audio guide I built on my own for a real art exhibition. Visitors enter an exhibit code to read its description and hear the audio automatically. The admin side has full CRUD and cloud audio management. Deployed on Vercel." },
-    tech: ["React", "TypeScript", "Supabase", "Vite", "Vercel"],
-    github: "https://github.com/sydney052007/siena_exhibition",
-    demo: "https://siena-exhibition.vercel.app/",
-    livePreview: true,
+    id: "pcb-ai",
+    name: { zh: "AI 輔助電路板設計：KiCad 前期測試", en: "AI-Assisted Circuit Board Design: Preliminary Tests in KiCad" },
+    description: {
+      zh: "評估 AI 能否依需求規格完成可供板廠使用的製造檔。以 Claude Code 搭配 KiCad 完成三塊電路板，DRC 錯誤均為 0。本人負責制定範圍、規則與通過標準。電路板未打樣，亦未經工程師審查。",
+      en: "Evaluates whether AI can produce fabrication files from a requirements specification. Three boards were completed with Claude Code and KiCad, all with 0 DRC errors. The author defined the scope, rules and pass criteria. The boards have not been fabricated or reviewed by an engineer.",
+    },
+    tech: ["Claude Code", "KiCad 10", "Python", "kicad-cli", { zh: "迴歸測試", en: "Regression testing" }],
+    image: {
+      src: "/images/projects/pcb/trial2-board.png",
+      alt: { zh: "12 鍵小鍵盤電路板的 3D 算繪圖", en: "3D render of the 12-key keypad board" },
+    },
+    detail: "/projects/pcb-ai",
+    statusLabel: "2026/11",
   },
   {
     id: "attendance",
@@ -103,18 +83,44 @@ export const projects: Project[] = [
     statusLabel: "2026/7 ~ 2026/8",
   },
   {
-    id: "pcb-ai",
-    name: { zh: "AI 輔助電路板設計：KiCad 前期測試", en: "AI-Assisted Circuit Board Design: Preliminary Tests in KiCad" },
-    description: {
-      zh: "評估 AI 能否依需求規格完成可供板廠使用的製造檔。以 Claude Code 搭配 KiCad 完成三塊電路板，DRC 錯誤均為 0。本人負責制定範圍、規則與通過標準。電路板未打樣，亦未經工程師審查。",
-      en: "Evaluates whether AI can produce fabrication files from a requirements specification. Three boards were completed with Claude Code and KiCad, all with 0 DRC errors. The author defined the scope, rules and pass criteria. The boards have not been fabricated or reviewed by an engineer.",
-    },
-    tech: ["Claude Code", "KiCad 10", "Python", "kicad-cli", { zh: "迴歸測試", en: "Regression testing" }],
-    image: {
-      src: "/images/projects/pcb/trial2-board.png",
-      alt: { zh: "12 鍵小鍵盤電路板的 3D 算繪圖", en: "3D render of the 12-key keypad board" },
-    },
-    detail: "/projects/pcb-ai",
-    statusLabel: "2026/11",
+    id: "audio-guide",
+    name: { zh: "展覽語音導覽系統", en: "Exhibition Audio Guide" },
+    description:
+      { zh: "為實際藝術展覽獨立開發的全端語音導覽平台。訪客輸入展品代碼即可查詢說明並自動播放語音；管理員端具備完整 CRUD 功能與雲端音訊管理，部署至 Vercel。", en: "A full-stack audio guide I built on my own for a real art exhibition. Visitors enter an exhibit code to read its description and hear the audio automatically. The admin side has full CRUD and cloud audio management. Deployed on Vercel." },
+    tech: ["React", "TypeScript", "Supabase", "Vite", "Vercel"],
+    github: "https://github.com/sydney052007/siena_exhibition",
+    demo: "https://siena-exhibition.vercel.app/",
+    livePreview: true,
+    statusLabel: "2026/4",
+  },
+  {
+    id: "agri-price",
+    name: { zh: "農業行情比較網站", en: "Agricultural Price Comparison" },
+    description:
+      { zh: "串接農委會開放資料並以爬蟲補充即時資訊，呼叫 Gemini AI 分析當季蔬果價格與供需，產出選購建議。（大一計算機概論課程專題）", en: "Combines open data from Taiwan's agriculture authority with scraped live prices, then uses Gemini to analyze prices and supply of seasonal produce and suggest what to buy. (Course project, Introduction to Computer Science, first year.)" },
+    tech: ["Python", { zh: "政府開放資料 API", en: "Government open data API" }, { zh: "網頁爬蟲", en: "Web scraping" }, "Gemini API"],
+    github: "https://github.com/sydney052007/agri-price-compare",
+    demo: "https://agri-price-compare.vercel.app/",
+    livePreview: true,
+    statusLabel: "2025/9 ~ 2026/1",
+  },
+  {
+    id: "artstore",
+    name: { zh: "P2P 藝術品租賣平台（Artstore）", en: "Artstore: P2P Art Rental and Sales Platform" },
+    description:
+      { zh: "全端 P2P 交易平台，供藝術品供應商上架畫作供用戶租借或購買。實作 Google OAuth 與本地帳號雙重認證、角色權限管理（用戶／供應商／管理員）、圖片上架與處理功能，以 HAProxy 做負載均衡並部署至雲端。", en: "A full-stack P2P marketplace where art suppliers list works for users to rent or buy. It has both Google OAuth and local sign-in, role-based access (user, supplier, admin), image upload and processing, and HAProxy load balancing, and is deployed to the cloud." },
+    tech: [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Sequelize",
+      "PostgreSQL",
+      "Google OAuth",
+      "HAProxy",
+    ],
+    github: "https://github.com/sydney052007/artstore",
+    demo: "https://artstore-iyld.vercel.app/home",
+    livePreview: true,
+    statusLabel: { zh: "高二至高三", en: "High school, grades 11–12" },
   },
 ];
