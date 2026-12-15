@@ -16,12 +16,12 @@ export const profile = {
       en: "A computer science class in my first year of high school changed that. It was the first time I had really written code, and I enjoyed it so much that I spent the summer before my second year teaching myself. When school started I won first place in the school programming contest, and later received an honorable mention in the Taipei City Information Competency Competition. From then on I knew this was the direction I wanted, and I finished my first full-stack project while still in high school.",
     },
     {
-      zh: "進入陽明交通大學資訊工程學系後，我開始接觸不同的領域：為實際的藝術展覽開發語音導覽系統、用機器學習研究學生的作答行為、和同學以 C 語言寫出 P2P 聊天器，現在也在 Infineon 實習。每個專題用到的東西都不一樣，而我最喜歡的，是從不懂到弄懂的過程。",
-      en: "Since starting Computer Science at National Yang Ming Chiao Tung University, I have worked in several different areas: an audio guide for a real art exhibition, a machine learning study of how students answer problems, and a P2P chat program written in C with classmates. I am also interning at Infineon. Every project has called for something different, and the part I like most is going from not understanding something to understanding it.",
+      zh: "進入陽明交通大學資訊工程學系後，我開始接觸不同的領域：為實際的藝術展覽開發語音導覽系統、用機器學習研究學生的作答行為、和同學以 C 語言寫出 P2P 聊天器。現在在 Infineon 實習，面對的是我原本不熟悉的硬體，我同樣選擇去嘗試。我喜歡接觸不同的事物，挑戰自己不會的領域，最在意的是在這個過程中學會了什麼。",
+      en: "Since starting Computer Science at National Yang Ming Chiao Tung University, I have worked in several different areas: an audio guide for a real art exhibition, a machine learning study of how students answer problems, and a P2P chat program written in C with classmates. At Infineon, where I am interning now, the work involves hardware, which was new to me, and I chose to try it all the same. I like exploring different things and taking on areas I don't know yet. What I care about most is what I learn along the way.",
     },
     {
-      zh: "我在 AI 工具普及之前，一步一步自己學會了程式基礎。現在 AI 能幫忙寫很多程式，我更在意的是自己能不能判斷它寫得對不對。",
-      en: "I learned the basics of programming on my own, step by step, before AI tools became common. Now that AI can write much of the code, what matters more to me is whether I can tell if it got it right.",
+      zh: "我在 AI 工具普及之前，一步一步自己學會了程式基礎。隨著 AI 快速發展，我也在摸索現在應該如何學習。",
+      en: "I learned the basics of programming on my own, step by step, before AI tools became common. As AI develops quickly, I am also working out how I should be learning now.",
     },
     {
       zh: "寫程式之外，我喜歡織毛線和做酸種麵包。這些事不需要算數學，也不需要寫程式，卻同樣讓我享受學會一件新事物的感覺。",
