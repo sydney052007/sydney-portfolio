@@ -102,4 +102,19 @@ export const projects: Project[] = [
     github: "https://github.com/sydney052007/mos-sales-app",
     statusLabel: "2026/7 ~ 2026/8",
   },
+  {
+    id: "pcb-ai",
+    name: { zh: "AI 輔助電路板設計：KiCad 前期測試", en: "AI-Assisted Circuit Board Design: Preliminary Tests in KiCad" },
+    description: {
+      zh: "評估 AI 能否依需求規格完成可供板廠使用的製造檔。以 Claude Code 搭配 KiCad 完成三塊電路板，DRC 錯誤均為 0。本人負責制定範圍、規則與通過標準。電路板未打樣，亦未經工程師審查。",
+      en: "Evaluates whether AI can produce fabrication files from a requirements specification. Three boards were completed with Claude Code and KiCad, all with 0 DRC errors. The author defined the scope, rules and pass criteria. The boards have not been fabricated or reviewed by an engineer.",
+    },
+    tech: ["Claude Code", "KiCad 10", "Python", "kicad-cli", { zh: "迴歸測試", en: "Regression testing" }],
+    image: {
+      src: "/images/projects/pcb/trial2-board.png",
+      alt: { zh: "12 鍵小鍵盤電路板的 3D 算繪圖", en: "3D render of the 12-key keypad board" },
+    },
+    detail: "/projects/pcb-ai",
+    statusLabel: "2026/11",
+  },
 ];

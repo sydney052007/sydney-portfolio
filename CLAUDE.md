@@ -2,7 +2,7 @@
 
 ## 這是什麼專案
 
-這是陳詠歆（Sydney Chen）的個人作品集網站。目的是求職／實習用的線上履歷補充素材：呈現自我介紹、興趣（含實際酸種麵包食譜與照片）、七個主要專案與四段自主學習/跨領域經歷，讓面試官／HR 可以快速了解背景與作品。目標讀者主要是台灣的軟體工程 / 資料分析相關職缺招募方。
+這是陳詠歆（Sydney Chen）的個人作品集網站。目的是求職／實習用的線上履歷補充素材：呈現自我介紹、興趣（含實際酸種麵包食譜與照片）、八個主要專案與四段自主學習/跨領域經歷，讓面試官／HR 可以快速了解背景與作品。目標讀者主要是台灣的軟體工程 / 資料分析相關職缺招募方。
 
 ## 技術方案
 
@@ -205,6 +205,8 @@ src/
 2. 頁面放 `src/app/projects/<id>/page.tsx`，用 `src/components/CaseParts.tsx` 的 `Block`、`Points`、`Roles` 和 `CaseImage.tsx`，開頭放返回 `/projects` 的連結。
 3. `src/data/projects.ts` 加一筆：`image`（封面圖）＋`detail`（詳細頁路徑）會顯示成大圖卡片。`github` 可省略，private repo 不放連結。圖片放 `public/images/projects/<id>/`。
 4. `/projects` 與首頁預告的副標題寫了專案數量，要一起更新。
+
+- `/projects/pcb-ai`：KiCad × AI，內容在 `src/data/pcbCase.ts`，數字都來自各 Trial 報告，不要自行增加；`route.py` 與檢查腳本是 AI 寫的，分工要如實寫。只用公開資料。
 
 **多個對話會同時改這個 repo**：開始前先 `git pull`，只改自己那個專案的檔案，推送前再 pull 一次。repo 是公開的，推上去的東西會留在歷史裡：不要放組員姓名、學號、密碼、資料集原始資料或公司資訊。推到 main 等於上線，先給 Sydney 預覽並取得同意。
 
