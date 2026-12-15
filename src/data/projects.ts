@@ -18,6 +18,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "knowledge-tracing",
+    name: { zh: "以作答行為特徵預測學生表現：知識追蹤", en: "Knowledge Tracing with Behavioral Features" },
+    description:
+      { zh: "以學生過去的作答紀錄預測下一題是否答對，比較三層特徵在兩種模型上的表現。主要增益來自題目難度等非行為特徵；作答時間、提示等行為特徵在交叉驗證中有小幅增益，在測試集上無法確認。（機器學習概論課程期末專題）", en: "Predicts whether a student answers the next problem correctly from past responses, comparing three feature levels across two models. Most of the gain comes from non-behavioral features such as problem difficulty. Behavioral features such as response time and hints add a small gain in cross-validation that the test set cannot confirm. (Final project, Introduction to Machine Learning.)" },
+    tech: ["Python", "scikit-learn", "pandas", "Logistic Regression", "Random Forest"],
+    github: "https://github.com/sydney052007/kt-behavior-features",
+    image: {
+      src: "/images/projects/knowledge-tracing/cover.png",
+      alt: { zh: "交叉驗證的 ROC-AUC 增益：R0d 比 R0 約高 0.078，R1 比 R0d 高 0.005 至 0.010", en: "ROC-AUC gain in cross-validation: R0d over R0 is about 0.078, R1 over R0d is 0.005 to 0.010" },
+    },
+    detail: "/projects/knowledge-tracing",
+  },
+  {
     id: "artstore",
     name: { zh: "P2P 藝術品租賣平台（Artstore）", en: "Artstore: P2P Art Rental and Sales Platform" },
     description:
