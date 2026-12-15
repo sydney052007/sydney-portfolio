@@ -43,8 +43,8 @@ export default function ProjectsPage() {
       <p className="mt-4 text-sm leading-relaxed text-muted">
         <T
           v={{
-            zh: "六個主要專案，涵蓋機器學習、交易平台、資料分析與生成式 AI、語音導覽、企業內部系統與行動應用。",
-            en: "Six projects: machine learning, a marketplace, data analysis with generative AI, an audio guide, an internal business system and a mobile app.",
+            zh: "七個主要專案，涵蓋機器學習、網路程式、交易平台、資料分析與生成式 AI、語音導覽、企業內部系統與行動應用。",
+            en: "Seven projects: machine learning, network programming, a marketplace, data analysis with generative AI, an audio guide, an internal business system and a mobile app.",
           }}
         />
       </p>

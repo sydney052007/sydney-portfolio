@@ -8,6 +8,8 @@ export type Project = {
   // omit when the repo is private
   github?: string;
   demo?: string;
+  // source archive under public/, for projects without a public repo
+  download?: string;
   // whether `demo` has been tested to render reliably inside an iframe
   livePreview?: boolean;
   statusLabel?: string;
@@ -29,6 +31,19 @@ export const projects: Project[] = [
       alt: { zh: "交叉驗證的 ROC-AUC 增益：R0d 比 R0 約高 0.078，R1 比 R0d 高 0.005 至 0.010", en: "ROC-AUC gain in cross-validation: R0d over R0 is about 0.078, R1 over R0d is 0.005 to 0.010" },
     },
     detail: "/projects/knowledge-tracing",
+  },
+  {
+    id: "random-match-chat",
+    name: { zh: "隨機配對聊天器", en: "Random Match Chat" },
+    description:
+      { zh: "依興趣標籤一對一配對的終端機聊天程式。Server 只負責配對與裁決，聊天、三種小遊戲與限時回合由兩個 client 直接連線進行，並處理連線失敗與斷線。（網路程式設計概論課程期末專題，三人一組）", en: "A terminal chat program that pairs users one-to-one by interest tags. The server only matches users and rules on connections. Chat, three games and timed rounds run directly between the two clients, with handling for failed and lost connections. (Final project, Introduction to Network Programming, team of three.)" },
+    tech: ["C", "TCP Sockets", "POSIX Threads", "P2P", "OpenSSL SHA-256"],
+    image: {
+      src: "/images/projects/random-match-chat/cover.png",
+      alt: { zh: "系統架構：server 負責配對與裁決，兩個 client 之間以 P2P 直連", en: "System architecture: the server handles matching and rulings, and the two clients connect directly by P2P" },
+    },
+    detail: "/projects/random-match-chat",
+    download: "/downloads/random-match-chat.zip",
   },
   {
     id: "artstore",

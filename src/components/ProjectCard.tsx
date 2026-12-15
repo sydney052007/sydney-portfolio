@@ -103,6 +103,15 @@ export default function ProjectCard({
                 {t({ zh: "詳細內容", en: "Case study" })}
               </Link>
             )}
+            {project.download && (
+              <a
+                href={project.download}
+                download
+                className="font-medium text-accent underline underline-offset-4 hover:text-accent-strong"
+              >
+                {t({ zh: "下載程式碼", en: "Source (ZIP)" })}
+              </a>
+            )}
             {project.github && (
               <a
                 href={project.github}

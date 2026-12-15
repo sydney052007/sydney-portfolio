@@ -7,8 +7,8 @@ const previews = [
     href: "/projects",
     description:
       {
-      zh: "六個主要專案，涵蓋機器學習、交易平台、資料分析、語音導覽與企業系統。",
-      en: "Six projects: machine learning, a marketplace, data analysis, an audio guide and business systems.",
+      zh: "七個主要專案，涵蓋機器學習、網路程式、交易平台、資料分析、語音導覽與企業系統。",
+      en: "Seven projects: machine learning, network programming, a marketplace, data analysis, an audio guide and business systems.",
     },
   },
   {
