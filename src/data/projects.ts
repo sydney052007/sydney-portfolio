@@ -108,7 +108,7 @@ export const projects: Project[] = [
     id: "artstore",
     name: { zh: "P2P 藝術品租賣平台（Artstore）", en: "Artstore: P2P Art Rental and Sales Platform" },
     description:
-      { zh: "全端 P2P 交易平台，供藝術品供應商上架畫作供用戶租借或購買。實作 Google OAuth 與本地帳號雙重認證、角色權限管理（用戶／供應商／管理員）、圖片上架與處理功能，以 HAProxy 做負載均衡並部署至雲端。", en: "A full-stack P2P marketplace where art suppliers list works for users to rent or buy. It has both Google OAuth and local sign-in, role-based access (user, supplier, admin), image upload and processing, and HAProxy load balancing, and is deployed to the cloud." },
+      { zh: "全端 P2P 交易平台，供藝術品供應商上架畫作供用戶租借或購買。實作 Google OAuth 與本地帳號雙重認證、角色權限管理（用戶／供應商／管理員）、圖片上架與處理功能，以 HAProxy 做負載均衡並部署至雲端。（高中時期開發）", en: "A full-stack P2P marketplace where art suppliers list works for users to rent or buy. It has both Google OAuth and local sign-in, role-based access (user, supplier, admin), image upload and processing, and HAProxy load balancing, and is deployed to the cloud. (Built in high school.)" },
     tech: [
       "TypeScript",
       "Node.js",
@@ -121,6 +121,6 @@ export const projects: Project[] = [
     github: "https://github.com/sydney052007/artstore",
     demo: "https://artstore-iyld.vercel.app/home",
     livePreview: true,
-    statusLabel: { zh: "高二至高三", en: "High school, grades 11–12" },
+    statusLabel: "2023 ~ 2025",
   },
 ];
