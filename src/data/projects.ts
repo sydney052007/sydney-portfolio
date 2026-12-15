@@ -121,6 +121,6 @@ export const projects: Project[] = [
     github: "https://github.com/sydney052007/artstore",
     demo: "https://artstore-iyld.vercel.app/home",
     livePreview: true,
-    statusLabel: "2023 ~ 2025",
+    statusLabel: "2024/9 ~ 2025/6",
   },
 ];
