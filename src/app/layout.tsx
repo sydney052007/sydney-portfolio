@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "陳詠歆 / Sydney Chen — Portfolio",
   description:
-    "陳詠歆（Sydney Chen）的個人作品集網站，國立陽明交通大學資訊工程學系，全端開發專案作品集。",
+    "陳詠歆（Sydney Chen）的個人作品集網站，國立陽明交通大學資訊工程學系。Portfolio of Sydney Chen, Computer Science student at NYCU, Taiwan.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -59,3 +59,26 @@ h4 {
 .page-transition {
   animation: page-fade-in 400ms ease-out;
 }
+
+/* The wide tracking above is tuned for Chinese; tighten it for English. */
+html[lang="en"] p {
+  letter-spacing: 0.01em;
+}
+
+html[lang="en"] :is(h1, h2, h3, h4) {
+  letter-spacing: 0;
+}
+
+/* Line breaking: no single character or word left alone on the last line. */
+main :is(p, li, dd, td, figcaption) {
+  text-wrap: pretty;
+}
+
+main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+/* Chinese body text fills the line so the right edge stays even. */
+html[lang="zh-Hant"] main :is(p, li, dd) {
+  text-align: justify;
+}

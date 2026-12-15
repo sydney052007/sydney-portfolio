@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
 import { projects, type Project } from "@/data/projects";
+import { T } from "@/lib/i18n";
 import ProjectCard from "@/components/ProjectCard";
 
 export const metadata: Metadata = {
-  title: "作品集 — 陳詠歆 / Sydney Chen",
+  title: "Projects 作品集 — 陳詠歆 / Sydney Chen",
 };
 
 // Lays out cards in source order (no CSS grid-auto-flow: dense, which fills
 // gaps by pulling later cards up and breaks the 01/02/03 reading order).
-// A compact (no livePreview) card only takes half width if the very next
+// A compact card (no live preview or image) only takes half width if the very next
 // card is compact too, so it can pair with it without leaving a gap.
+const isFeatured = (p: Project) => Boolean(p.livePreview || p.image);
+
 function layoutProjects(items: Project[]) {
   const layout: { project: Project; index: number; wide: boolean }[] = [];
   let i = 0;
   while (i < items.length) {
     const project = items[i];
     const next = items[i + 1];
-    if (!project.livePreview && next && !next.livePreview) {
+    if (!isFeatured(project) && next && !isFeatured(next)) {
       layout.push({ project, index: i, wide: false });
       layout.push({ project: next, index: i + 1, wide: false });
       i += 2;
@@ -35,16 +38,21 @@ export default function ProjectsPage() {
         Selected Work
       </p>
       <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">
-        作品集
+        <T v={{ zh: "作品集", en: "Projects" }} />
       </h1>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-        五個主要全端專案，涵蓋交易平台、資料分析與生成式 AI、語音導覽、企業內部系統與行動應用。
+      <p className="mt-4 text-sm leading-relaxed text-muted">
+        <T
+          v={{
+            zh: "五個主要全端專案，涵蓋交易平台、資料分析與生成式 AI、語音導覽、企業內部系統與行動應用。",
+            en: "Five full-stack projects: a marketplace, data analysis with generative AI, an audio guide, an internal business system and a mobile app.",
+          }}
+        />
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
         {layoutProjects(projects).map(({ project, index, wide }) => (
           <ProjectCard
-            key={project.name}
+            key={project.id}
             project={project}
             index={index}
             wide={wide}

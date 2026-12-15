@@ -192,6 +192,22 @@ src/
 - 新增／移除／修改主要作品集卡片 → 改 `src/data/projects.ts`（`livePreview: true` 會變成大圖即時預覽卡片並佔兩欄，記得先照本文件「iframe 嵌入測試結果」的方法實測過該 demo 能不能穩定嵌入再設定；沒有 `livePreview` 就是純文字條列卡片；沒有 demo 連結時不要填 `demo` 欄位）
 - 新增／移除／修改更多經歷卡片 → 改 `src/data/experiences.ts`（`links` 陣列可以放 1 個到多個連結；`embeds` 陣列可以放 p5.js 或 YouTube 嵌入，型別是 `{ kind: "p5"; url; nativeWidth; nativeHeight; displayWidth? }` 或 `{ kind: "youtube"; videoId }`。p5.js 的 `nativeWidth`/`nativeHeight` 要填該 sketch `createCanvas()` 的實際尺寸，不然畫面會被裁切，見上方 iframe 測試結果表格的說明；不確定能不能嵌入的來源建議先用本文件「iframe 嵌入測試結果」的方法實測再加）
 
+## 中英切換與專案詳細頁（2026-12-15，第八輪）
+
+- `src/lib/i18n.tsx`：`Text = string | { zh, en }`。顯示用的文字一律用 `<T v={...} />`，`useLang().t()` 只用在屬性（alt、aria-label），「中文＋英文小字」的標題用 `<Bilingual>`。新增任何看得到的文字都要同時寫中英文。
+- 語言優先順序：網址 `?lang=en` > 上次選擇（localStorage）> 中文。英文履歷可直接給 `https://sydney-portfolio-iota.vercel.app/?lang=en`。
+- **換行**：內文不要加 `max-w-*`，跟頁面容器同寬；`<T>` 會自動綁住中文段尾幾個字避免單字落行。改版後檢查 320／390／768／1024／1440／1920 六種寬度、中英文都要看。
+- **文體**：新增的專案內容用報告體（名詞式標題，目的／方法／結果／限制），不用問句、口語或行銷語氣（Sydney 指定）。
+
+### 新增一個有詳細頁的專案
+
+1. 內容資料寫在 `src/data/<專案>Case.ts`，數字都要有出處，不要自行推算或美化；AI 協助與組員的部分如實寫在分工。
+2. 頁面放 `src/app/projects/<id>/page.tsx`，用 `src/components/CaseParts.tsx` 的 `Block`、`Points`、`Roles` 和 `CaseImage.tsx`，開頭放返回 `/projects` 的連結。
+3. `src/data/projects.ts` 加一筆：`image`（封面圖）＋`detail`（詳細頁路徑）會顯示成大圖卡片。`github` 可省略，private repo 不放連結。圖片放 `public/images/projects/<id>/`。
+4. `/projects` 與首頁預告的副標題寫了專案數量，要一起更新。
+
+**多個對話會同時改這個 repo**：開始前先 `git pull`，只改自己那個專案的檔案，推送前再 pull 一次。repo 是公開的，推上去的東西會留在歷史裡：不要放組員姓名、學號、密碼、資料集原始資料或公司資訊。推到 main 等於上線，先給 Sydney 預覽並取得同意。
+
 ## 部署資訊
 
 - GitHub repo：`https://github.com/sydney052007/sydney-portfolio`（public，多頁 editorial 改版已 push 上去）

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ArtworkImage from "@/components/ArtworkImage";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import { Bilingual } from "@/lib/i18n";
 import { paintingPractice, type PracticeItem } from "@/data/paintingPractice";
 
 type ItemGroup =
@@ -36,7 +37,7 @@ export default function PaintingPractice() {
   const category = paintingPractice.find((c) => c.id === activeId)!;
 
   return (
-    <CollapsibleSection titleZh="色鉛筆練習">
+    <CollapsibleSection title={{ zh: "色鉛筆練習", en: "Colored Pencil Practice" }}>
       <p className="mt-2 text-sm text-muted">Small Practice</p>
 
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
@@ -52,7 +53,7 @@ export default function PaintingPractice() {
                 : "border-transparent text-muted hover:text-accent"
             }`}
           >
-            {c.labelZh} <span className="text-xs">{c.labelEn}</span>
+            <Bilingual zh={c.labelZh} en={c.labelEn} subClass="text-xs" />
           </button>
         ))}
       </div>
@@ -64,8 +65,7 @@ export default function PaintingPractice() {
             return (
               <div key={item.id}>
                 <p className="font-serif text-sm text-foreground">
-                  {item.labelZh}{" "}
-                  <span className="text-xs text-muted">{item.labelEn}</span>
+                  <Bilingual zh={item.labelZh} en={item.labelEn} subClass="text-xs text-muted" />
                 </p>
                 <div className="mt-3 grid grid-cols-3 items-start gap-3">
                   {item.files.map((f) => (
@@ -92,8 +92,7 @@ export default function PaintingPractice() {
               {group.items.map((item) => (
                 <div key={item.id}>
                   <p className="font-serif text-sm text-foreground">
-                    {item.labelZh}{" "}
-                    <span className="text-xs text-muted">{item.labelEn}</span>
+                    <Bilingual zh={item.labelZh} en={item.labelEn} subClass="text-xs text-muted" />
                   </p>
                   <div className="mt-3">
                     <ArtworkImage

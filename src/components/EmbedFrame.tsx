@@ -25,7 +25,7 @@ export default function EmbedFrame({ embed }: { embed: ExperienceEmbed }) {
           >
             <iframe
               src={embed.url}
-              title="p5.js 互動作品"
+              title="p5.js interactive sketch 互動作品"
               loading="lazy"
               allowFullScreen
               style={{ width: embed.nativeWidth, height: embed.nativeHeight, border: 0 }}
@@ -41,7 +41,7 @@ export default function EmbedFrame({ embed }: { embed: ExperienceEmbed }) {
       <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
         <iframe
           src={`https://www.youtube.com/embed/${embed.videoId}`}
-          title="YouTube 影片"
+          title="YouTube video 影片"
           loading="lazy"
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen

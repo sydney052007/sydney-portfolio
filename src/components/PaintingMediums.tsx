@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ArtworkImage from "@/components/ArtworkImage";
 import CollapsibleSection from "@/components/CollapsibleSection";
+import { Bilingual, T } from "@/lib/i18n";
 import { paintingMediums, type Painting } from "@/data/paintings";
 
 function WorkCard({ work, folder }: { work: Painting; folder: string }) {
@@ -17,10 +18,10 @@ function WorkCard({ work, folder }: { work: Painting; folder: string }) {
         className="h-auto w-full rounded-lg"
       />
       <p className="mt-2 text-sm text-foreground/80">
-        {work.titleZh} <span className="text-muted">{work.titleEn}</span>
+        <Bilingual zh={work.titleZh} en={work.titleEn} />
       </p>
       {work.mediaNote && (
-        <p className="text-xs italic text-muted">{work.mediaNote}</p>
+        <p className="text-xs italic text-muted"><T v={work.mediaNote} /></p>
       )}
     </div>
   );
@@ -40,7 +41,7 @@ export default function PaintingMediums() {
   const portraitWorks = medium.works.filter((w) => !isLandscape(w));
 
   return (
-    <CollapsibleSection titleZh="媒材作品集">
+    <CollapsibleSection title={{ zh: "媒材作品集", en: "Works by Medium" }}>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
         {paintingMediums.map((m) => (
           <button
@@ -54,7 +55,7 @@ export default function PaintingMediums() {
                 : "border-transparent text-muted hover:text-accent"
             }`}
           >
-            {m.labelZh} <span className="text-xs">{m.labelEn}</span>
+            <Bilingual zh={m.labelZh} en={m.labelEn} subClass="text-xs" />
           </button>
         ))}
       </div>

@@ -1,10 +1,11 @@
+import { T } from "@/lib/i18n";
 import { profile } from "@/data/profile";
 
 export default function About() {
   return (
     <section className="py-20">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
-        {profile.affiliation}
+        <T v={profile.affiliation} />
       </p>
 
       <div className="mt-3 flex flex-wrap items-end gap-4">
@@ -12,15 +13,17 @@ export default function About() {
           {profile.displayName}
         </h1>
         <span className="mb-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-          {profile.status.badge}
+          <T v={profile.status.badge} />
         </span>
       </div>
-      <p className="mt-4 text-sm text-muted">{profile.status.detail}</p>
+      <p className="mt-4 text-sm text-muted"><T v={profile.status.detail} /></p>
 
-      <div className="mt-10 max-w-2xl border-l-2 border-accent/40 pl-6">
+      <div className="mt-10 border-l-2 border-accent/40 pl-6">
         <div className="space-y-4 text-base leading-8 text-foreground/90">
-          {profile.bio.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+          {profile.bio.map((paragraph, i) => (
+            <p key={i}>
+              <T v={paragraph} />
+            </p>
           ))}
         </div>
       </div>

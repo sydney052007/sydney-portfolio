@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { useLang } from "@/lib/i18n";
 
 type Props = {
   src: string;
@@ -28,6 +29,7 @@ export default function ArtworkImage({
   sizes,
   className,
 }: Props) {
+  const { t } = useLang();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
 
@@ -51,7 +53,7 @@ export default function ArtworkImage({
         type="button"
         onClick={() => setOpen(true)}
         className="block w-full cursor-zoom-in select-none"
-        aria-label={`放大檢視：${alt}`}
+        aria-label={t({ zh: `放大檢視：${alt}`, en: `Enlarge: ${alt}` })}
       >
         <Image
           src={src}
@@ -79,7 +81,7 @@ export default function ArtworkImage({
               type="button"
               onClick={close}
               className="absolute right-4 top-4 text-3xl leading-none text-white/80 transition-colors hover:text-white"
-              aria-label="關閉"
+              aria-label={t({ zh: "關閉", en: "Close" })}
             >
               &times;
             </button>

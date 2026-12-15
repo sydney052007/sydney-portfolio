@@ -1,22 +1,32 @@
 import Link from "next/link";
+import { T } from "@/lib/i18n";
 
 const previews = [
   {
-    title: "作品集",
+    title: { zh: "作品集", en: "Projects" },
     href: "/projects",
     description:
-      "五個主要全端專案，涵蓋交易平台、資料分析、語音導覽與企業系統。",
+      {
+      zh: "五個主要全端專案，涵蓋交易平台、資料分析、語音導覽與企業系統。",
+      en: "Five full-stack projects: a marketplace, data analysis, an audio guide and business systems.",
+    },
   },
   {
-    title: "更多經歷",
+    title: { zh: "更多經歷", en: "More Experience" },
     href: "/experiences",
     description:
-      "四段自主學習與跨領域經歷，橫跨空間科技、生態設計與生成藝術。",
+      {
+      zh: "四段自主學習與跨領域經歷，橫跨空間科技、生態設計與生成藝術。",
+      en: "Four self-directed projects across spatial technology, ecological design and generative art.",
+    },
   },
   {
-    title: "興趣",
+    title: { zh: "興趣", en: "Interests" },
     href: "/interests",
-    description: "這裡是我生活中的另一面，有許多我創作的痕跡。",
+    description: {
+      zh: "這裡是我生活中的另一面，有許多我創作的痕跡。",
+      en: "The other side of my life, and the things I make along the way.",
+    },
   },
 ] as const;
 
@@ -37,16 +47,16 @@ export default function PagePreviews() {
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-2 font-serif text-lg font-semibold leading-snug">
-              {item.title}
+              <T v={item.title} />
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-              {item.description}
+              <T v={item.description} />
             </p>
             <Link
               href={item.href}
               className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent underline underline-offset-4 hover:text-accent-strong"
             >
-              前往
+              <T v={{ zh: "前往", en: "View" }} />
               <span aria-hidden="true">→</span>
             </Link>
           </div>

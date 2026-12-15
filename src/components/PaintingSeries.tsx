@@ -1,12 +1,18 @@
+import { T, Bilingual } from "@/lib/i18n";
 import ArtworkImage from "@/components/ArtworkImage";
 import CollapsibleSection from "@/components/CollapsibleSection";
 import { solarTermsSeries } from "@/data/paintings";
 
 export default function PaintingSeries() {
   return (
-    <CollapsibleSection titleZh="系列作品">
+    <CollapsibleSection title={{ zh: "系列作品", en: "Series" }}>
       <p className="mt-2 text-sm text-muted">
-        廿四節氣 / The Twenty-Four Solar Terms
+        <T
+          v={{
+            zh: "廿四節氣 / The Twenty-Four Solar Terms",
+            en: "The Twenty-Four Solar Terms",
+          }}
+        />
       </p>
 
       <div className="mt-4 grid grid-cols-3 items-start gap-4 sm:grid-cols-6">
@@ -21,7 +27,7 @@ export default function PaintingSeries() {
               className="h-auto w-full rounded-lg"
             />
             <p className="mt-1.5 text-xs text-foreground/75">
-              {item.titleZh} <span className="text-muted">{item.titleEn}</span>
+              <Bilingual zh={item.titleZh} en={item.titleEn} />
             </p>
           </div>
         ))}

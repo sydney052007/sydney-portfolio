@@ -1,21 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { useLang } from "@/lib/i18n";
 import PaintingPanel from "@/components/PaintingPanel";
 import MusicPanel from "@/components/MusicPanel";
 import TextilePanel from "@/components/TextilePanel";
 import BakingPanel from "@/components/BakingPanel";
 
 const categories = [
-  { id: "painting", label: "繪畫" },
-  { id: "music", label: "音樂" },
-  { id: "textile", label: "織品手作" },
-  { id: "baking", label: "烘焙" },
+  { id: "painting", label: { zh: "繪畫", en: "Painting" } },
+  { id: "music", label: { zh: "音樂", en: "Music" } },
+  { id: "textile", label: { zh: "織品手作", en: "Textiles" } },
+  { id: "baking", label: { zh: "烘焙", en: "Baking" } },
 ] as const;
 
 type CategoryId = (typeof categories)[number]["id"];
 
 export default function InterestsExplorer() {
+  const { t } = useLang();
   const [active, setActive] = useState<CategoryId>("painting");
 
   return (
@@ -33,7 +35,7 @@ export default function InterestsExplorer() {
                 : "border-border text-foreground hover:text-accent"
             }`}
           >
-            {category.label}
+            {t(category.label)}
           </button>
         ))}
       </div>

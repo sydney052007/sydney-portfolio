@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { T } from "@/lib/i18n";
 import InterestsExplorer from "@/components/InterestsExplorer";
 
 export const metadata: Metadata = {
-  title: "興趣 — 陳詠歆 / Sydney Chen",
+  title: "Interests 興趣 — 陳詠歆 / Sydney Chen",
 };
 
 export default function InterestsPage() {
@@ -12,10 +13,15 @@ export default function InterestsPage() {
         Off Duty
       </p>
       <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">
-        興趣
+        <T v={{ zh: "興趣", en: "Interests" }} />
       </h1>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-        這裡是我生活中的另一面，有許多我創作的痕跡。
+      <p className="mt-4 text-sm leading-relaxed text-muted">
+        <T
+          v={{
+            zh: "這裡是我生活中的另一面，有許多我創作的痕跡。",
+            en: "The other side of my life, and the things I make along the way.",
+          }}
+        />
       </p>
 
       <InterestsExplorer />

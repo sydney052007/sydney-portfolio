@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LangToggle, useLang } from "@/lib/i18n";
 import { profile } from "@/data/profile";
 
 const links = [
-  { href: "/", label: "關於我" },
-  { href: "/interests", label: "興趣" },
-  { href: "/projects", label: "作品集" },
-  { href: "/experiences", label: "更多經歷" },
+  { href: "/", label: { zh: "關於我", en: "About" } },
+  { href: "/interests", label: { zh: "興趣", en: "Interests" } },
+  { href: "/projects", label: { zh: "作品集", en: "Projects" } },
+  { href: "/experiences", label: { zh: "更多經歷", en: "Experience" } },
 ];
 
 export default function Navbar() {
+  const { t } = useLang();
   const pathname = usePathname();
 
   return (
@@ -23,9 +25,10 @@ export default function Navbar() {
         >
           {profile.displayName}
         </Link>
-        <ul className="flex gap-4 whitespace-nowrap text-sm text-muted sm:gap-6">
+        <LangToggle className="sm:order-last" />
+        <ul className="flex w-full gap-4 sm:ml-auto sm:mr-6 sm:w-auto whitespace-nowrap text-sm text-muted sm:gap-6">
           {links.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
             return (
               <li key={link.href}>
                 <Link
@@ -37,7 +40,7 @@ export default function Navbar() {
                       : "border-transparent hover:border-accent/40 hover:text-accent"
                   }`}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               </li>
             );

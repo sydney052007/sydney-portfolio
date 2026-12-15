@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
 import { experiences } from "@/data/experiences";
+import { T } from "@/lib/i18n";
 import ExperienceItem from "@/components/ExperienceItem";
 
 export const metadata: Metadata = {
-  title: "更多經歷 — 陳詠歆 / Sydney Chen",
+  title: "Experience 更多經歷 — 陳詠歆 / Sydney Chen",
 };
 
 export default function ExperiencesPage() {
   return (
     <section className="py-20">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">
-        Beyond Engineering
+        Experience
       </p>
       <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">
-        更多經歷
+        <T v={{ zh: "更多經歷", en: "More Experience" }} />
       </h1>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-        四段自主學習與跨領域經歷，橫跨空間科技、生態設計與生成藝術，與前面的全端專案性質不同。
+      <p className="mt-4 text-sm leading-relaxed text-muted">
+        <T
+          v={{
+            zh: "四段自主學習與跨領域經歷，橫跨空間科技、生態設計與生成藝術，與作品集裡的專案性質不同。",
+            en: "Four self-directed, interdisciplinary projects across spatial technology, ecological design and generative art.",
+          }}
+        />
       </p>
 
       <div className="relative mt-16">
@@ -24,7 +30,7 @@ export default function ExperiencesPage() {
         <div className="space-y-14">
           {experiences.map((item, index) => (
             <ExperienceItem
-              key={item.title}
+              key={index}
               item={item}
               index={index}
               align={index % 2 === 0 ? "left" : "right"}

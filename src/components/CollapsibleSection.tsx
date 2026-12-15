@@ -1,18 +1,20 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useLang, type Text } from "@/lib/i18n";
 
 type Props = {
-  titleZh: string;
+  title: Text;
   defaultOpen?: boolean;
   children: ReactNode;
 };
 
 export default function CollapsibleSection({
-  titleZh,
+  title,
   defaultOpen = true,
   children,
 }: Props) {
+  const { t } = useLang();
   const [open, setOpen] = useState(defaultOpen);
 
   return (
@@ -24,11 +26,13 @@ export default function CollapsibleSection({
         className="flex w-full items-baseline gap-2.5 text-left"
       >
         <span className="font-serif text-sm italic text-accent">
-          {titleZh}
+          {t(title)}
         </span>
         <span className="h-px flex-1 bg-border" aria-hidden="true" />
         <span className="shrink-0 text-xs text-muted">
-          {open ? "收合 −" : "展開 +"}
+          {open
+            ? t({ zh: "收合 −", en: "Hide −" })
+            : t({ zh: "展開 +", en: "Show +" })}
         </span>
       </button>
       {open && <div className="page-fade-in">{children}</div>}

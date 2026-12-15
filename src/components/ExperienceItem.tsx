@@ -1,4 +1,6 @@
 import type { Experience } from "@/data/experiences";
+import { T } from "@/lib/i18n";
+import Link from "next/link";
 import EmbedFrame from "@/components/EmbedFrame";
 
 export default function ExperienceItem({
@@ -23,10 +25,10 @@ export default function ExperienceItem({
               {String(index + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-1 font-serif text-lg font-semibold leading-snug">
-              {item.title}
+              <T v={item.title} />
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-              {item.description}
+              <T v={item.description} />
             </p>
 
             {item.embeds?.map((embed, i) => (
@@ -34,28 +36,36 @@ export default function ExperienceItem({
             ))}
 
             <div className="mt-4 flex flex-wrap gap-2">
-              {item.tags.map((tag) => (
+              {item.tags.map((tag, i) => (
                 <span
-                  key={tag}
+                  key={i}
                   className="rounded-full bg-foreground/5 px-2.5 py-1 text-xs text-foreground/70"
                 >
-                  {tag}
+                  <T v={tag} />
                 </span>
               ))}
             </div>
 
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {item.links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-accent underline underline-offset-4 hover:text-accent-strong"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {item.links.map((link) => {
+                const cls =
+                  "font-medium text-accent underline underline-offset-4 hover:text-accent-strong";
+                return link.url.startsWith("/") ? (
+                  <Link key={link.url} href={link.url} className={cls}>
+                    <T v={link.label} />
+                  </Link>
+                ) : (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cls}
+                  >
+                    <T v={link.label} />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>

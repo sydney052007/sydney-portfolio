@@ -1,3 +1,6 @@
+"use client";
+
+import { useLang } from "@/lib/i18n";
 import ArtworkImage from "@/components/ArtworkImage";
 import { textileIntro, textileWorks, type TextileWork } from "@/data/media";
 
@@ -29,24 +32,26 @@ function groupTextileWorks(works: TextileWork[]): Group[] {
 }
 
 function WorkCaption({ work, index }: IndexedWork) {
+  const { t } = useLang();
   return (
     <>
       <span className="font-serif text-xs text-muted">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <p className="mt-2 font-serif text-sm text-foreground">{work.titleZh}</p>
+      <p className="mt-2 font-serif text-sm text-foreground">{t(work.title)}</p>
       <p className="mt-1 text-sm leading-relaxed text-foreground/75">
-        {work.description}
+        {t(work.description)}
       </p>
     </>
   );
 }
 
 export default function TextilePanel() {
+  const { t } = useLang();
   return (
     <div>
-      <p className="max-w-xl text-sm leading-relaxed text-foreground/85">
-        {textileIntro}
+      <p className="text-sm leading-relaxed text-foreground/85">
+        {t(textileIntro)}
       </p>
 
       <div className="mt-6 space-y-8">
@@ -61,7 +66,7 @@ export default function TextilePanel() {
                 <WorkCaption work={work} index={index} />
                 <ArtworkImage
                   src={`/images/interests/textile/${work.file}`}
-                  alt={work.titleZh}
+                  alt={t(work.title)}
                   width={work.width}
                   height={work.height}
                   sizes="90vw"
@@ -84,7 +89,7 @@ export default function TextilePanel() {
                   <WorkCaption work={work} index={index} />
                   <ArtworkImage
                     src={`/images/interests/textile/${work.file}`}
-                    alt={work.titleZh}
+                    alt={t(work.title)}
                     width={work.width}
                     height={work.height}
                     sizes="(min-width: 640px) 30vw, 45vw"
