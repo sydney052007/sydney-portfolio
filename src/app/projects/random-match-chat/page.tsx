@@ -85,8 +85,8 @@ export default function RandomMatchChatPage() {
           </span>
         ))}
       </div>
-      <a href={c.sourceUrl} download className={`mt-5 inline-block text-sm ${link}`}>
-        <T v={{ zh: "下載完整程式碼（ZIP，128 KB）", en: "Download full source (ZIP, 128 KB)" }} />
+      <a href={c.repoUrl} target="_blank" rel="noreferrer" className={`mt-5 inline-block text-sm ${link}`}>
+        GitHub
       </a>
 
       <Block title={{ zh: "目的", en: "Purpose" }}>

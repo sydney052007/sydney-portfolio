@@ -15,6 +15,8 @@ export type Project = {
   statusLabel?: Text;
   // still image + internal case-study page, instead of a live iframe
   image?: { src: string; alt: Text };
+  // key of a component thumbnail in ProjectCard; replaces image.src on the card (image.alt is kept)
+  cover?: string;
   detail?: string;
 };
 
@@ -28,10 +30,11 @@ export const projects: Project[] = [
     tech: ["C", "TCP Sockets", "POSIX Threads", "P2P", "OpenSSL SHA-256"],
     image: {
       src: "/images/projects/random-match-chat/cover.png",
-      alt: { zh: "系統架構：server 負責配對與裁決，兩個 client 之間以 P2P 直連", en: "System architecture: the server handles matching and rulings, and the two clients connect directly by P2P" },
+      alt: { zh: "系統架構：server 負責配對與裁決，以 PING 偵測斷線；兩個 client 以 P2P 直連並用 TCP keepalive 偵測斷線，對話中可玩猜拳、四子棋與拔河", en: "System architecture: the server matches clients and rules on connections, using PING to detect loss; the two clients connect directly by P2P with TCP keepalive, and can play rock-paper-scissors, Connect Four and tug of war" },
     },
+    cover: "random-match-chat",
     detail: "/projects/random-match-chat",
-    download: "/downloads/random-match-chat.zip",
+    github: "https://github.com/random-match-chat/random-match-chat",
     statusLabel: "2026/12",
   },
   {

@@ -4,6 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { T, useLang } from "@/lib/i18n";
 import type { Project } from "@/data/projects";
+import RandomMatchChatCover from "@/components/RandomMatchChatCover";
+
+// Thumbnails drawn as components instead of images, keyed by Project.cover.
+const covers: Record<string, () => React.JSX.Element> = {
+  "random-match-chat": RandomMatchChatCover,
+};
 
 export default function ProjectCard({
   project,
@@ -29,13 +35,19 @@ export default function ProjectCard({
             className="relative aspect-[16/10] w-full shrink-0 md:aspect-auto md:w-1/2"
           >
             <div className="absolute inset-3 overflow-hidden rounded-xl border border-accent/20 shadow-[0_1px_2px_rgba(28,26,23,0.06),0_8px_20px_-8px_rgba(28,26,23,0.15)]">
-              <Image
-                src={project.image.src}
-                alt={t(project.image.alt)}
-                fill
-                sizes="(min-width: 768px) 480px, 90vw"
-                className="object-cover"
-              />
+              {project.cover && covers[project.cover] ? (
+                <div role="img" aria-label={t(project.image.alt)} className="absolute inset-0">
+                  {covers[project.cover]()}
+                </div>
+              ) : (
+                <Image
+                  src={project.image.src}
+                  alt={t(project.image.alt)}
+                  fill
+                  sizes="(min-width: 768px) 480px, 90vw"
+                  className="object-cover"
+                />
+              )}
             </div>
           </Link>
         ) : (

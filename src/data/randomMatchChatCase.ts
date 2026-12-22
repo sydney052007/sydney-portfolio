@@ -6,7 +6,7 @@ import type { Text } from "@/lib/i18n";
 //   server scenarios, bot runs, fault injection and the two-VM run from the project test records
 // - contributions: commit history, PR descriptions and progress records
 
-export const sourceUrl = "/downloads/random-match-chat.zip";
+export const repoUrl = "https://github.com/random-match-chat/random-match-chat";
 
 export const title: Text = {
   zh: "隨機配對聊天器：P2P 連線與斷線處理",
