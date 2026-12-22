@@ -5,10 +5,12 @@ import Link from "next/link";
 import { T, useLang } from "@/lib/i18n";
 import type { Project } from "@/data/projects";
 import RandomMatchChatCover from "@/components/RandomMatchChatCover";
+import KnowledgeTracingCover from "@/components/KnowledgeTracingCover";
 
 // Thumbnails drawn as components instead of images, keyed by Project.cover.
 const covers: Record<string, () => React.JSX.Element> = {
   "random-match-chat": RandomMatchChatCover,
+  "knowledge-tracing": KnowledgeTracingCover,
 };
 
 export default function ProjectCard({

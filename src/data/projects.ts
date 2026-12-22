@@ -46,8 +46,9 @@ export const projects: Project[] = [
     github: "https://github.com/sydney052007/kt-behavior-features",
     image: {
       src: "/images/projects/knowledge-tracing/cover.png",
-      alt: { zh: "交叉驗證的 ROC-AUC 增益：R0d 比 R0 約高 0.078，R1 比 R0d 高 0.005 至 0.010", en: "ROC-AUC gain in cross-validation: R0d over R0 is about 0.078, R1 over R0d is 0.005 to 0.010" },
+      alt: { zh: "特徵階梯：R0 加上題目難度與上一題成為 R0d，交叉驗證 ROC-AUC 增加 0.077 至 0.078；再加上行為特徵成為 R1，增加 0.005 至 0.010", en: "Feature ladder: adding difficulty and the last answer turns R0 into R0d, raising cross-validation ROC-AUC by 0.077 to 0.078; adding behavioral features turns R0d into R1, raising it by 0.005 to 0.010" },
     },
+    cover: "knowledge-tracing",
     detail: "/projects/knowledge-tracing",
     statusLabel: "2026/11 ~ 2026/12",
   },
